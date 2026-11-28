@@ -1,0 +1,117 @@
+---
+import "../styles/global.css";
+import { profile, skills, projects } from "../data.js";
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{profile.name} | Full Stack Developer</title>
+    <meta name="description" content={profile.tagline} />
+    <meta name="theme-color" content="#040605" />
+    <meta property="og:title" content={`${profile.name} | Full Stack Developer`} />
+    <meta property="og:description" content={profile.tagline} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <canvas id="matrix" aria-hidden="true"></canvas>
+
+    <nav>
+      <div class="wrap">
+        <a class="logo" href="#top">&gt;_ {profile.handle}</a>
+        <div class="links">
+          <a href="#about">about</a>
+          <a href="#skills">skills</a>
+          <a href="#projects">projects</a>
+          <a href="#contact">contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <header id="top" class="hero">
+      <div class="wrap">
+        <div class="prompt">root@{profile.handle}:~$ whoami</div>
+        <h1 class="glitch" data-text={profile.name}>{profile.name}</h1>
+        <div class="role">
+          <span id="typed" data-roles={JSON.stringify(profile.roles)}></span><span class="cursor">&nbsp;</span>
+        </div>
+        <p class="tagline">{profile.tagline}</p>
+        <div class="cta">
+          <a class="btn solid" href="#projects">View projects</a>
+          <a class="btn" href="#contact">Contact me</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="about">
+        <div class="wrap">
+          <h2 class="sec-title reveal"><span>01.</span> about</h2>
+          <div class="panel about reveal">
+            <div class="term-bar"><i></i><i></i><i></i></div>
+            {profile.bio.map((p) => <p><span class="k">&gt;</span> {p}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="wrap">
+          <h2 class="sec-title reveal"><span>02.</span> skills</h2>
+          <div class="grid">
+            {skills.map((s) => (
+              <div class="panel skill reveal">
+                <div class="ic">{s.icon}</div>
+                <h3>{s.title}</h3>
+                <div class="chips">
+                  {s.items.map((i) => <span class="chip">{i}</span>)}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="wrap">
+          <h2 class="sec-title reveal"><span>03.</span> projects</h2>
+          <div class="grid">
+            {projects.map((p) => (
+              <div class="panel project reveal">
+                <h3>{p.title}</h3>
+                <p>{p.description}</p>
+                <div class="chips">
+                  {p.tags.map((t) => <span class="chip">{t}</span>)}
+                </div>
+                <a class="go" href={p.link} target="_blank" rel="noopener noreferrer">view project &rarr;</a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="wrap contact">
+          <h2 class="sec-title reveal"><span>04.</span> contact</h2>
+          <p class="reveal">Have a project, a bug to hunt or an idea to build? My inbox is open.</p>
+          <a class="btn solid reveal" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <div class="socials reveal">
+            <a class="btn" href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="btn" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>&copy; {year} {profile.name}. Built with Astro.</footer>
+
+    <script>
+      import "../scripts/main.js";
+    </script>
+  </body>
+</html>

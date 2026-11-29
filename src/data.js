@@ -43,30 +43,29 @@ export const skills = [
   },
 ];
 
-// TODO: replace these placeholders with your real projects.
 export const projects = [
   {
-    title: "Project One",
-    description: "A full stack web app. Replace this with what it does and the problem it solves.",
-    tags: ["Node.js", "MySQL", "JavaScript"],
-    link: "https://github.com/jarikreemamurho-cell",
+    title: "Wolfscan",
+    description: "A security scanner for your own sites and code. Checks open ports, HTTPS certificates, security headers, cookies and exposed files like .env and .git, then scans source code for hardcoded secrets and injection patterns. Gives a pass/warn/fail verdict with fixes.",
+    tags: ["Python", "Security", "TLS"],
+    link: "https://github.com/jarikreemamurho-cell/wolfscan",
   },
   {
-    title: "Data Dashboard",
-    description: "An interactive dashboard that turns raw data into charts people can use.",
-    tags: ["Python", "pandas", "Streamlit"],
-    link: "https://github.com/jarikreemamurho-cell",
+    title: "Wolfcrawler",
+    description: "A focused web crawler. Give it a topic and it follows the most promising links first, scores each page for relevance, respects robots.txt and saves the best matches with snippets to JSON and CSV.",
+    tags: ["Python", "BeautifulSoup", "Requests"],
+    link: "https://github.com/jarikreemamurho-cell/wolfcrawler",
   },
   {
-    title: "Security Audit Tool",
-    description: "A tool or write-up from your ethical testing work. Describe what you found and fixed.",
-    tags: ["Go", "Security"],
-    link: "https://github.com/jarikreemamurho-cell",
+    title: "This Portfolio",
+    description: "The site you are on. A dark, green, terminal-style portfolio with matrix rain, typing roles and scroll animations. Fast, responsive and deployed on Vercel.",
+    tags: ["Astro", "CSS", "JavaScript", "Vercel"],
+    link: "https://github.com/jarikreemamurho-cell/portfolio",
   },
   {
-    title: "Project Four",
-    description: "Another project you are proud of. Add a live link when it is deployed.",
-    tags: ["React", "Next.js", "Tailwind"],
+    title: "More on GitHub",
+    description: "Smaller projects and experiments. Browse all my repositories.",
+    tags: ["GitHub"],
     link: "https://github.com/jarikreemamurho-cell",
   },
 ];
